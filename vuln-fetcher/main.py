@@ -548,20 +548,16 @@ def update_settings_interactive():
     print("  UPDATE API SETTINGS")
     print("=" * 70 + "\n")
 
-    # Show current settings (masked)
-    def mask_key(key: str) -> str:
-        if not key:
-            return "(not set)"
-        if len(key) <= 8:
-            return "*" * len(key)
-        return key[:4] + "*" * (len(key) - 8) + key[-4:]
+    # Show only whether each key is set, never any part of it
+    def key_status(key: str) -> str:
+        return "(set)" if key else "(not set)"
 
     print("Current settings:")
-    print(f"  1. Paramify API Key:    {mask_key(Config.PARAMIFY_API_KEY)}")
+    print(f"  1. Paramify API Key:    {key_status(Config.PARAMIFY_API_KEY)}")
     print(f"  2. Paramify Base URL:   {Config.PARAMIFY_BASE_URL}")
     print(f"  3. Nessus URL:          {Config.NESSUS_URL}")
-    print(f"  4. Nessus Access Key:   {mask_key(Config.NESSUS_ACCESS_KEY)}")
-    print(f"  5. Nessus Secret Key:   {mask_key(Config.NESSUS_SECRET_KEY)}")
+    print(f"  4. Nessus Access Key:   {key_status(Config.NESSUS_ACCESS_KEY)}")
+    print(f"  5. Nessus Secret Key:   {key_status(Config.NESSUS_SECRET_KEY)}")
     print()
     print("  6. Back to main menu")
     print()

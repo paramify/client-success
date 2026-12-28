@@ -3,6 +3,7 @@
 Interactive CLI Menu for Paramify Evidence Manager
 """
 
+import os
 import sys
 import subprocess
 import platform
@@ -1161,14 +1162,13 @@ def settings():
     print(bold("SETTINGS"))
     print(bold("=" * 60))
 
-    # Show current settings (mask API key)
-    api_key = client.api_key or ""
-    masked_key = api_key[:10] + "..." + api_key[-5:] if len(api_key) > 15 else "Not set"
+    # Show only whether the API key is set, never any part of it
+    key_status = "Set" if client.api_key else "Not set"
 
     print(f"\nCurrent Settings:")
     print(f"  Workspace:    {bold(client.workspace_name or 'Not set')}")
     print(f"  API Base URL: {info(client.api_url or 'Not set')}")
-    print(f"  API Key:      {masked_key}")
+    print(f"  API Key:      {key_status}")
 
     print("\nOptions:")
     print("  1. Update Workspace Name")
@@ -1246,6 +1246,7 @@ def settings():
 
             # Write back to .env file
             with open(env_path, 'w') as f:
+                os.chmod(env_path, 0o600)  # the file holds the API key: owner access only
                 f.writelines(new_lines)
 
             print(success(f"\nSettings saved to {env_path}"))

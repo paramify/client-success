@@ -114,6 +114,7 @@ class Config:
 
         # Write back to .env
         with open(ENV_FILE, 'w') as f:
+            os.chmod(ENV_FILE, 0o600)  # the file holds API keys: owner access only
             for key, value in env_content.items():
                 f.write(f"{key}={value}\n")
 
